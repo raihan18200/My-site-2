@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Infinite Universe 🌟</title>
+    <style>
+        :root {
+            --bg-color: #08080c;
+            --card-bg: #121218;
+            --accent-color: #ff4757;
+            --text-color: #ffffff;
+            --text-muted: #a4b0be;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar & Language */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto 20px auto;
+        }
+
+        .lang-btn {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: 0.3s;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 20px rgba(255, 71, 87, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Controls */
+        .controls-container {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 2px solid #232330;
+            background-color: var(--card-bg);
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.3);
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background-color: #1c1c24;
+            color: white;
+            border: 1px solid #2d2d3d;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+            box-shadow: 0 0 10px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Grid Layout */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .char-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #1e1e26;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .char-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .char-name {
+            font-size: 1.4rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .anime-title {
+            font-size: 0.85rem;
+            color: #ffa502;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 5px;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .tag-main { background-color: rgba(255, 71, 87, 0.2); color: #ff4757; }
+        .tag-side { background-color: rgba(46, 213, 115, 0.2); color: #2ed573; }
+        .tag-cat { background-color: rgba(30, 144, 255, 0.2); color: #1e90ff; }
+
+        .char-story {
+            font-size: 0.95rem;
+            color: #dcdde1;
+            line-height: 1.6;
+            margin-top: 10px;
+            text-align: justify;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .top-bar { padding: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div style="font-weight: bold; color: #ff4757;">🎴 INFINITE DB</div>
+        <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">English</button>
+    </div>
+
+    <header>
+        <h1 id="mainTitle">অ্যানিমে ইনফিনিট ইউনিভার্স</h1>
+        <p id="mainSub">সবচেয়ে জনপ্রিয় অ্যানিমে ক্যারেক্টার এবং তাদের বিশাল ব্যাকস্টোরি ডেটাবেজ।</p>
+    </header>
+
+    <div class="controls-container">
+        <input type="text" id="searchBox" class="search-box" placeholder="ক্যারেক্টার বা অ্যানিমের নাম দিয়ে সার্চ করুন..." onkeyup="filterCharacters()">
+        <div class="filter-tabs" id="filterTabs">
+            <button class="tab-btn active" onclick="filterCategory('All', this)">All</button>
+            <button class="tab-btn" onclick="filterCategory('Action', this)">Action</button>
+            <button class="tab-btn" onclick="filterCategory('Romance', this)">Romance</button>
+            <button class="tab-btn" onclick="filterCategory('Isekai', this)">Isekai</button>
+            <button class="tab-btn" onclick="filterCategory('Thriller', this)">Thriller</button>
+        </div>
+    </div>
+
+    <div class="character-grid" id="charGrid"></div>
+
+    <script>
+        // গ্লোবাল ল্যাঙ্গুয়েজ স্টেট (Default: BN)
+        let currentLang = 'bn';
+
+        // বিশাল ডাইনামিক ডেটাবেজ (Trending Action, Romance, Isekai, Thriller - Main + Side Characters)
+        const dataset = [
+            // --- NARUTO ---
+            { name: "Naruto Uzumaki", anime: "Naruto", type: "main", cat: "Action",
+              story_bn: "জন্মের পরেই তার শরীরে কুরামা (Nine-Tails) সিল করা হয়। পুরো গ্রাম তাকে ঘৃণা করত, কিন্তু সে নিজের মেহনতে সবার মন জয় করে এবং শেষ পর্যন্ত 'Hokage' হয়ে দেখায়!",
+              story_en: "Born as an orphan, Naruto spent his childhood in complete isolation with the Nine-Tails beast sealed inside him. Through sheer willpower and training, he earned the village's respect and finally achieved his ultimate dream of becoming the Hokage." },
+            { name: "Sasuke Uchiha", anime: "Naruto", type: "side", cat: "Action",
+              story_bn: "উচিহা বংশের একমাত্র জীবিত সদস্য। নিজের বড় ভাই ইতাচির ওপর প্রতিশোধ নেওয়ার তীব্র রাগে সে অন্ধ হয়ে শক্তির খোঁজে গ্রাম ছেড়ে অন্ধকার পথে পা বাড়িয়েছিল।",
+              story_en: "The sole survivor of the Uchiha clan. Driven by an intense hatred and a desire to avenge his family by killing his older brother Itachi, he abandoned his village to seek forbidden power." },
+            { name: "Kakashi Hatake", anime: "Naruto", type: "side", cat: "Action",
+              story_bn: "টিম ৭-এর মেন্টর এবং 'Copy Ninja' নামে পরিচিত। ছোটবেলায় বাবা এবং বন্ধুদের হারিয়ে চরম মানসিক কষ্টের মধ্য দিয়ে গেলেও সে একজন আদর্শ লিডার হিসেবে নিজেকে গড়ে তোলে।",
+              story_en: "The legendary 'Copy Ninja' and the mentor of Team 7. Despite losing his father, teammates, and teacher at a young age, he grew into one of the finest and most resilient shinobi leaders." },
+
+            // --- ONE PIECE ---
+            { name: "Monkey D. Luffy", anime: "One Piece", type: "main", cat: "Action",
+              story_bn: "ভুলবশত রবার ডেভিল ফ্রুট খাওয়া এক ছেলে। নিজের ভাই টেক্কা (Ace)-কে হারানোর বিশাল শোক বুকে চেপে সে পুরো সাগরে নিজের ক্রু নিয়ে লড়াই করছে জলদস্যু রাজা হওয়ার জন্য।",
+              story_en: "A cheerful boy whose body turned into rubber after eating a Devil Fruit. Witnessing his brother Ace's tragic death, he trained rigorously to protect his crew and conquer the Grand Line to become the Pirate King." },
+            { name: "Roronoa Zoro", anime: "One Piece", type: "side", cat: "Action",
+              story_bn: "লুফির প্রথম ক্রু মেম্বার এবং তিন-তলোয়ারের কিংবদন্তি যোদ্ধা। নিজের মৃত বান্ধবীর প্রতিজ্ঞা রক্ষা করতে সে পৃথিবীর এক নম্বর তলোয়ারবাজ হওয়ার লড়াইয়ে নিজের জীবন বাজি রাখে।",
+              story_en: "The first member to join Luffy and a master of the three-sword style. Bound by a childhood promise to his deceased friend, he trains ruthlessly to defeat Mihawk and become the world's strongest swordsman." },
+
+            // --- JUJUTSU KAISEN ---
+            { name: "Gojo Satoru", anime: "Jujutsu Kaisen", type: "side", cat: "Action",
+              story_bn: "গোজো বংশের কয়েকশ বছরের মধ্যে প্রথম জাদুকর যে একই সাথে 'Six Eyes' এবং 'Limitless' ক্ষমতা নিয়ে জন্মেছে। সে একা পুরো জুজুৎসু ওয়ার্ল্ডের শক্তির ব্যালেন্স ধরে রেখেছে।",
+              story_en: "The first sorcerer to inherit both the Six Eyes and the Limitless technique in centuries. His mere existence maintains the balance of power in the world, making him the undisputed strongest sorcerer alive." },
+            { name: "Itadori Yuji", anime: "Jujutsu Kaisen", type: "main", cat: "Action",
+              story_bn: "একজন সাধারণ হাইস্কুল বয় যে নিজের বন্ধুদের বাঁচাতে গিয়ে অভিশাপের রাজা 'সুকুনা'-র একটি প্রাচীন আঙুল গিলে ফেলে এবং নিজের অজান্তেই এক ধ্বংসাত্মক যুদ্ধের অংশ হয়ে যায়।",
+              story_en: "An extraordinarily athletic high schooler who swallows a rotting finger of Ryomen Sukuna, the King of Curses, to save his friends, becoming the ultimate vessel caught in a supernatural war." },
+            { name: "Megumi Fushiguro", anime: "Jujutsu Kaisen", type: "side", cat: "Action",
+              story_bn: "জেনিন বংশের শ্যাডো টেকনিকের উত্তরাধিকারী। ছোটবেলা থেকেই একা এবং গোজোর আশ্রয়ে বড় হওয়া মেগুমি নিজের নীতি বজায় রেখে মানুষের জীবন বাঁচাতে নিজের সর্বোচ্চ শক্তি বাজি রাখে।",
+              story_en: "A quiet prodigy who wields the Zenin clan's sacred Ten Shadows Technique. Raised under Gojo's guidance, he fights with a philosophy of protecting good people from unfair deaths." },
+
+            // --- DEMON SLAYER ---
+            { name: "Tanjiro Kamado", anime: "Demon Slayer", type: "main", cat: "Action",
+              story_bn: "পরিবারকে ডেমনের হাতে হারানো এক কাঠকয়লা বিক্রেতা ছেলে। একমাত্র বেঁচে থাকা বোন নেজুকো ডেমন হয়ে যাওয়ায় তাকে আবার মানুষ করার জেদ নিয়ে সে ডেমোন স্লেয়ার কর্পসে যোগ দেয়।",
+              story_en: "A kind-hearted boy whose family was slaughtered by a demon. With his only surviving sister Nezuko transformed into a demon, he picks up the sword to find a cure and hunt down the Demon King." },
+            { name: "Nezuko Kamado", anime: "Demon Slayer", type: "side", cat: "Action",
+              story_bn: "তানজিরোর ছোট বোন যাকে মুজান ডেমনে রূপান্তরিত করে। ডেমন হওয়া সত্ত্বেও সে নিজের মানবিক ইচ্ছা ধরে রাখে এবং মানুষকে আক্রমণ না করে তানজিরোর সাথে থেকে অন্যান্য ডেমোনের বিরুদ্ধে লড়ে।",
+              story_en: "Tanjiro's younger sister who was turned into a demon by Muzan. Through intense willpower and hypnotic suggestion, she retains her human emotions and fights alongside her brother to protect humanity." },
+
+            // --- ATTACK ON TITAN ---
+            { name: "Eren Yeager", anime: "Attack on Titan", type: "main", cat: "Thriller",
+              story_bn: "দেয়ালের ভেতরে থাকা এক স্বাধীনতাকামী ছেলে যার মাকে টাইটানরা গিলে খেয়েছিল। টাইটানদের শেষ করার প্রতিজ্ঞা নিয়ে শুরু করলেও সত্য জানার পর সে নিজেই পৃথিবীর জন্য থ্রেট হয়ে দাঁড়ায়।",
+              story_en: "A boy who witnessed his mother being devoured by a Titan. Driven by a furious oath to wipe out every single Titan, he uncovers the dark truths of the world and transforms into an anti-hero seeking total freedom." },
+            { name: "Levi Ackerman", anime: "Attack on Titan", type: "side", cat: "Thriller",
+              story_bn: "মাটির নিচের নোংরা বস্তি থেকে উঠে আসা মানবতার সবচেয়ে শক্তিশালী সৈনিক। নিজের চোখের সামনে অসংখ্য কমরেডকে মরতে দেখলেও সে ঠাণ্ডা মাথায় টাইটানদের কচুকাটা করার ক্ষমতা রাখে।",
+              story_en: "Humanity's strongest soldier who rose from the underground slums. Hardened by the constant loss of his friends and comrades, he fights with unmatched tactical brilliance and cold precision." },
+
+            // --- SOLO LEVELING ---
+            { name: "Sung Jin-woo", anime: "Solo Leveling", type: "main", cat: "Action",
+              story_bn: "পৃথিবীর ইতিহাসের সবচেয়ে দুর্বল ই-র‍্যাঙ্ক হান্টার। একটি ডাবল ডিউ dungeons-এ মৃত্যুর মুখ থেকে ফিরে এসে সে একটি রহস্যময় 'সিস্টেম' পায়, যা তাকে সীমাহীন লেভেল আপ করার ক্ষমতা দেয়।",
+              story_en: "Known as the World's Weakest Hunter of E-Rank. After barely surviving a horrific double dungeon, he awakens with a unique 'System' that allows him to level up endlessly, eventually becoming the Shadow Monarch." },
+
+            // --- SWORD ART ONLINE & ISEKAI ---
+            { name: "Kirito (Kazuto Kirigaya)", anime: "Sword Art Online", type: "main", cat: "Isekai",
+              story_bn: "একটি ভার্চুয়াল রিয়েলিটি গেমে আটকে পড়া জিনিয়াস গেমার। যেখানে গেমে মৃত্যু মানেই রিয়েল লাইফেও মৃত্যু, সেখানে সে নিজের দ্বৈত তলোয়ারের স্কিল দিয়ে গেমটি ক্লিয়ার করতে নামে।",
+              story_en: "A solo beta-tester trapped in a deadly virtual reality MMORPG where dying in the game means dying in real life. He fights using his dual-blade skills to reach the top floor and free everyone." },
+            { name: "Asuna Yuuki", anime: "Sword Art Online", type: "side", cat: "Romance",
+              story_bn: "এসএও গেমের ভেতর থাকা অন্যতম শীর্ষ গিল্ডের সাব-লিডার। শুরুতে গেম নিয়ে হতাশ থাকলেও কিরিতোর প্রেমে পড়ার পর সে জীবন বাঁচানোর এক নতুন স্বপ্ন এবং লড়াইয়ের শক্তি খুঁজে পায়।",
+              story_en: "The sub-leader of the Knights of the Blood Oath guild in SAO. Initially desperate and hopeless about being trapped, meeting Kirito changes her life as they fall in love and fight side by side." },
+
+            // --- DEATH NOTE ---
+            { name: "Light Yagami", anime: "Death Note", type: "main", cat: "Thriller",
+              story_bn: "একটি রহস্যময় নোটবুক খুঁজে পাওয়া এক অতি-মেধাবী ছাত্র, যার ভেতর নাম লিখলেই মানুষ মারা যায়। সে নিজেকে নতুন পৃথিবীর ভগবান বা 'Kira' হিসেবে প্রতিষ্ঠা করতে এক সাইকো খেলায় মেতে ওঠে।",
+              story_en: "A brilliant high school student who discovers a supernatural notebook that kills anyone whose name is written in it. He attempts to use it to eliminate criminals and rule a new world as 'Kira'." },
+            { name: "L Lawliet", anime: "Death Note", type: "side", cat: "Thriller",
+              story_bn: "পৃথিবীর সর্বশ্রেষ্ঠ গোয়েন্দা যে কখনো নিজের মুখ কাউকে দেখাত না। কিরা বা লাইট ইয়গামিকে ধরার জন্য সে নিজের ক্ষুরধার বুদ্ধি দিয়ে এক রুদ্ধশ্বাস মাইন্ড গেমের অবতারণা করে।",
+              story_en: "The world's greatest and most eccentric detective. Operating in complete secrecy, he uses his unmatched deductive reasoning to corner Light Yagami in a legendary battle of wits." },
+
+            // --- HORIMIYA / ROMANCE SPECIAL ---
+            { name: "Izumi Miyamura", anime: "Horimiya", type: "main", cat: "Romance",
+              story_bn: "স্কুলে একজন সাধারণ ও চুপচাপ চশমা পরা ছাত্র মনে হলেও স্কুলের বাইরে তার শরীরে ট্যাটু এবং অসংখ্য পিয়ার্সিং আছে। হোরির সাথে আলাপের পর তার একাকী জীবনের গল্প পাল্টে যায়।",
+              story_en: "A gloomy-looking high schooler who secretly sports multiple piercings and tattoos outside of school. His lonely world completely transforms after a chance encounter with his popular classmate Hori." }
+        ];
+
+        // ক্যারেক্টার রেন্ডার ফাংশন
+        function renderCards(dataList) {
+            const grid = document.getElementById('charGrid');
+            grid.innerHTML = '';
+
+            if(dataList.length === 0) {
+                grid.innerHTML = `<div style="text-align:center; grid-column: 1/-1; color: var(--text-muted); padding:40px;">No characters found!</div>`;
+                return;
+            }
+
+            dataList.forEach(char => {
+                const card = document.createElement('div');
+                card.className = 'char-card';
+                
+                const story = currentLang === 'bn' ? char.story_bn : char.story_en;
+                const roleTag = char.type === 'main' ? (currentLang === 'bn' ? 'প্রধান চরিত্র' : 'Main Character') : (currentLang === 'bn' ? 'পার্শ্ব চরিত্র' : 'Side Character');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <div>
+                                <div class="char-name">${char.name}</div>
+                                <div class="anime-title">🎬 ${char.anime}</div>
+                            </div>
+                            <div class="tags">
+                                <span class="tag ${char.type === 'main' ? 'tag-main' : 'tag-side'}">${roleTag}</span>
+                                <span class="tag tag-cat">${char.cat}</span>
+                            </div>
+                        </div>
+                        <p class="char-story">${story}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ভাষা পরিবর্তন (Toggle Language)
+        function toggleLanguage() {
+            const btn = document.getElementById('langBtn');
+            const mainTitle = document.getElementById('mainTitle');
+            const mainSub = document.getElementById('mainSub');
+            const searchBox = document.getElementById('searchBox');
+
+            if (currentLang === 'bn') {
+                currentLang = 'en';
+                btn.innerText = 'বাংলা';
+                mainTitle.innerText = 'Anime Infinite Universe';
+                mainSub.innerText = 'The ultimate database for trending anime characters and their massive backstories.';
+                searchBox.placeholder = 'Search by character or anime name...';
+            } else {
+                currentLang = 'bn';
+                btn.innerText = 'English';
+                mainTitle.innerText = 'অ্যানিমে ইনফিনিট ইউনিভার্স';
+                mainSub.innerText = 'সবচেয়ে জনপ্রিয় অ্যানিমে ক্যারেক্টার এবং তাদের বিশাল ব্যাকস্টোরি ডেটাবেজ।';
+                searchBox.placeholder = 'ক্যারেক্টার বা অ্যানিমের নাম দিয়ে সার্চ করুন...';
+            }
+            filterCharacters(); // ভাষা বদলানোর পর কারেন্ট লিস্ট রিফ্রেশ করা
+        }
+
+        // ফিল্টারিং এবং সার্চ কম্বাইন ফাংশন
+        let activeCategory = 'All';
+
+        function filterCategory(cat, btnElement) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            activeCategory = cat;
+            filterCharacters();
+        }
+
+        function filterCharacters() {
+            const searchVal = document.getElementById('searchBox').value.toLowerCase();
+            
+            const filtered = dataset.filter(char => {
+                const matchesSearch = char.name.toLowerCase().includes(searchVal) || char.anime.toLowerCase().includes(searchVal);
+                const matchesCategory = (activeCategory === 'All' || char.cat === activeCategory);
+                return matchesSearch && matchesCategory;
+            });
+
+            renderCards(filtered);
+        }
+
+        // প্রথমবার পেজ লোড হলে ডাটা শো করানো
+        renderCards(dataset);
+    </script>
+</body>
+</html>
